@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rating Film Fuzzy Tsukamoto</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Fuzzy Tsukamoto</p>
+          <h1 id="app-title">Penilaian Rating Film</h1>
+        </div>
+        <!-- <div class="header-metrics" aria-label="Ringkasan aplikasi">
+          <span>18 film</span>
+          <span>5 kriteria</span>
+          <span>3125 aturan</span>
+        </div> -->
+      </header>
+
+      <section class="workspace" aria-labelledby="app-title">
+        <section class="panel step-panel film-panel" aria-labelledby="film-selector-title">
+          <header class="panel-header">
+            <h2 id="film-selector-title">Pilih Film</h2>
+            <div class="selector-header">
+              <label class="search-field" for="film-search">
+                <span>Cari</span>
+                <input id="film-search" type="search" autocomplete="off" placeholder="Judul film" />
+              </label>
+            </div>
+          </header>
+
+          <div class="film-selector">
+            <div id="selected-film" class="selected-film" hidden></div>
+            <div id="film-list" class="film-list" role="listbox" aria-label="Daftar film"></div>
+          </div>
+        </section>
+
+        <section class="panel step-panel rating-panel" aria-labelledby="rating-title">
+          <header class="panel-header">
+            <h2 id="rating-title">Rating Penonton</h2>
+          </header>
+          <form id="rating-form" class="rating-form">
+            <fieldset id="rating-fieldset" disabled>
+              <legend>Rating Penonton</legend>
+              <div id="criteria-list" class="criteria-list"></div>
+            </fieldset>
+          </form>
+        </section>
+
+        <aside class="panel result-panel" aria-live="polite">
+          <header class="panel-header">
+            <h2>Hasil Rating</h2>
+          </header>
+
+          <div class="score-block">
+            <p class="score-label">Rating Akhir</p>
+            <output id="final-rating" class="score-value">0.00</output>
+            <p id="final-category" class="score-category">-</p>
+          </div>
+
+          <div class="meter" aria-hidden="true">
+            <span id="meter-fill" class="meter-fill"></span>
+          </div>
+
+          <dl class="summary-grid">
+            <div>
+              <dt>Rata-rata input</dt>
+              <dd id="average-input">0.00</dd>
+            </div>
+            <div>
+              <dt>Aturan aktif</dt>
+              <dd id="active-rules-count">0</dd>
+            </div>
+            <div>
+              <dt>Alpha total</dt>
+              <dd id="alpha-total">0.00</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="details">
+        <div class="details-grid">
+          <article class="panel">
+            <header class="section-header">
+              <h2>Derajat Keanggotaan</h2>
+            </header>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kriteria</th>
+                    <th>S. Rendah</th>
+                    <th>Rendah</th>
+                    <th>Sedang</th>
+                    <th>Tinggi</th>
+                    <th>S. Tinggi</th>
+                  </tr>
+                </thead>
+                <tbody id="membership-table"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <header class="section-header">
+              <h2>Aturan Dominan</h2>
+            </header>
+            <div id="rules-list" class="rules-list"></div>
+          </article>
+
+          <article class="panel">
+            <header class="section-header">
+              <h2>Log Perhitungan</h2>
+            </header>
+            <div id="inference-log" class="inference-log"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="film-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
